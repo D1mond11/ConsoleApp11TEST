@@ -10,7 +10,7 @@ namespace TEST
     {
         const string ResultsFile = "results.txt";
         const string QuestionsFile = "questions.txt";
-
+ 
         static readonly string[] DefaultQuestions =
         {
             "Сколько будет 2 + 2 * 2?",
@@ -29,6 +29,13 @@ namespace TEST
             List<string> questionsTexts;
             List<double> answers;
             LoadQuestions(out questionsTexts, out answers);
+
+            if (questionsTexts.Count == 0)
+            {
+                Console.WriteLine($"\nФайл {QuestionsFile} пустой. Вопросы отсутствуют.");
+                Console.WriteLine("Для прохождения теста необходимо добавить хотя бы один вопрос.");
+                AddQuestion(questionsTexts, answers);
+            }
 
             Console.WriteLine("===============================================");
             Console.WriteLine("          ТЕСТ: ГЕНИЙ ИЛИ ИДИОТ?");
@@ -51,6 +58,14 @@ namespace TEST
 
                 if (choice == "1")
                 {
+
+                    if (questionsTexts.Count == 0)
+                    {
+                        Console.WriteLine("В файле нет вопросов! Сначала добавьте хотя бы один вопрос, а после сможете пройти тест.");
+                        Console.WriteLine("Для добавления вопросов нужно в главном меню выбрать пункт 3.");
+                        continue;
+                    }
+
                     Console.Write("\nКак вас зовут? ");
                     string name = Console.ReadLine();
                     if (string.IsNullOrWhiteSpace(name)) name = "Неизвестный пользователь";
@@ -111,7 +126,7 @@ namespace TEST
                 }
             }
 
-            if (questionTexts.Count == 0)
+            else
             {
                 foreach (string q in DefaultQuestions)
                 {
@@ -177,14 +192,27 @@ namespace TEST
                 Console.WriteLine("Список вопросов пуст - удалять нечего.");
                 return;
             }
+
+            if (questionTexts.Count == 1)
+            {
+                Console.WriteLine("Нельзя удалять последний вопрос!!!");
+                return;
+            }
+
             Console.WriteLine("Список вопросов: ");
             for (int i = 0; i < questionTexts.Count; i++)
             {
-                Console.WriteLine($" {i + 1}) {questionTexts[i]} (ответ: {answers[i]})");
+                Console.WriteLine($" {i + 1}) {questionTexts[i]}");
             }
 
             Console.Write("Введите номер вопроса для удаления: ");
             int number = ReadInt(1, questionTexts.Count);
+
+            if (questionTexts.Count == 1)
+            {
+                Console.WriteLine("Нельзя удалять последний вопрос!!!");
+                return;
+            }
 
             Console.WriteLine($"Удален вопрос: {questionTexts[number - 1]}");
             questionTexts.RemoveAt(number - 1);
